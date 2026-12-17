@@ -249,30 +249,25 @@
   function perdeAc(html, sure) {
     const perde = $('tkm-perde'), panel = $('panel');
     perde.innerHTML = html;
-    // Telefonda tahta yukarıda kalmışsa piyonun ilerleyişi görünsün diye yukarı dönülür (soru rakibe geçerken dönülmez)
-    const yukari = !(durum.faz === 'soru' && durum.pas) && $('tahta').getBoundingClientRect().top < seritYuksekligi();
-    const ust = perde.parentElement.getBoundingClientRect().top + (yukari ? window.scrollY : 0);
-    perde.style.minHeight = Math.max(Math.min(panel.offsetHeight, window.innerHeight - ust - 14), 280) + 'px';
+    perde.style.minHeight = Math.max(panel.offsetHeight, 280) + 'px';
     panel.classList.add('gizli');
     perde.classList.remove('gizli');
     perde.classList.remove('giris'); void perde.offsetWidth; perde.classList.add('giris');
     perdeAcik = true;
-    // kısa ekranda tahtanın yanında sonuç yazısı da görünsün diye gerektiği kadar aşağıda durulur
-    if (yukari || perde.getBoundingClientRect().bottom > window.innerHeight) kaydir(Math.max(0, perde.getBoundingClientRect().top + window.scrollY + perde.offsetHeight - window.innerHeight + 10));
+    perdeyiOrtala(perde);
     clearTimeout(perdeZamanlayici);
-    perdeZamanlayici = setTimeout(() => { perdeyiKapat(); kartiGoster(); }, sure);
+    perdeZamanlayici = setTimeout(perdeyiKapat, sure);
   }
 
-  // ─── küçük ekran: kart ekrana sığmıyorsa sayfa kendiliğinden karta kayar ───
-  const seritYuksekligi = () => document.querySelector('.ust-serit').offsetHeight;
-  function kaydir(y) {
-    window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-  function kartiGoster() {
-    const panel = $('panel');
-    if (!durum || !panel.querySelector('.kart')) return;
-    const ust = panel.parentElement.getBoundingClientRect().top;
-    if (ust + panel.offsetHeight > window.innerHeight) kaydir(window.scrollY + ust - seritYuksekligi() - 8);
+  // Sayfa kendiliğinden kaydırılmaz; sonuç yazısı perdenin o an ekranda görünen kısmında ortalanır
+  function perdeyiOrtala(perde) {
+    perde.style.paddingTop = perde.style.paddingBottom = '';
+    const r = perde.parentElement.getBoundingClientRect();
+    const bos = Math.max(0, r.height - 280);
+    const ust = Math.min(bos, Math.max(0, document.querySelector('.ust-serit').offsetHeight - r.top));
+    const alt = Math.min(bos - ust, Math.max(0, r.bottom - window.innerHeight));
+    perde.style.paddingTop = 20 + ust + 'px';
+    perde.style.paddingBottom = 20 + alt + 'px';
   }
 
   function cevapSonucunuGoster() {
@@ -891,7 +886,7 @@
     if (!kayit.length) {
       $('kayit-icerik').innerHTML = '<div class="panel"><p>Henüz kayıt yok. Oyun veya pratik oynadıkça cevaplar bu cihazda kaydedilir.</p>' +
         '<p class="not">Başka cihazlardan indirilen CSV dosyaları Kart analizi sayfasında incelenebilir.</p>' +
-        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=10\'">Kart analizi</button></div></div>';
+        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=11\'">Kart analizi</button></div></div>';
       return;
     }
     const konular = {};
@@ -905,7 +900,7 @@
         return `<tr><td>${k} ${esc(KONULAR[k])}</td><td>${d} / ${t}</td><td><div class="cubuk"><i style="width:${yuzde}%"></i></div> %${yuzde}</td></tr>`;
       }).join('')}</table>
       <p class="not">Kayıtlar yalnızca bu cihazdaki tarayıcıda tutulur; isim kaydedilmez. Araştırma verisi için CSV dosyasını indirin.</p>
-      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=10&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=10'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
+      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=11&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=11'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
     $('csv-indir').onclick = csvIndir;
     $('kayit-sil').onclick = () => {
       if (!confirm('Bu cihazdaki tüm cevap kayıtları silinsin mi?')) return;

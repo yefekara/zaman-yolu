@@ -91,6 +91,7 @@ h1, h2, h3 { font-family: var(--yazi); font-weight: 900; margin: 0 0 8px }
 
 .oyun-govde { display: grid; gap: 14px }
 .oyun-govde .panel { margin-top: 0 }
+.oyun-govde { overflow-anchor: none }
 @media (min-width: 900px) {
   .oyun-govde { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start }
   .tahta-kutu { position: sticky; top: 84px }
