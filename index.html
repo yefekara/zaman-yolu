@@ -9,16 +9,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- İnternet yoksa yazı tipi yüklenmez, oyun sistem yazı tipiyle çalışmaya devam eder -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="stil.css?v=8">
+<link rel="stylesheet" href="stil.css?v=9">
 </head>
 <body>
 
 <!-- ÜST ŞERİT (her ekranda) -->
 <header class="ust-serit">
-  <button class="logo-btn" data-git="ana"><span class="logo-ikon">⏳</span>Zaman Yolu</button>
+  <button class="logo-btn" data-git="ana"><span class="logo-ikon" data-ikon="kum-saati"></span>Zaman Yolu</button>
   <nav class="ust-nav">
-    <button data-git="kurallar">📜 <span class="yazi">Kurallar</span></button>
-    <button data-git="kayitlar">📊 <span class="yazi">Cevap Kayıtları</span></button>  </nav>
+    <button data-git="kurallar"><i data-ikon="parsomen"></i> <span class="yazi">Kurallar</span></button>
+    <button data-git="kayitlar"><i data-ikon="grafik"></i> <span class="yazi">Cevap Kayıtları</span></button>  </nav>
 </header>
 
 <!-- ANA MENÜ -->
@@ -47,25 +47,25 @@
     </svg>
     <h1>Tarihte bir yolculuğa<br><span>hazır mısın?</span></h1>
     <p>9. Sınıf Tarih dersi için soru kartı oyunu</p>
-    <div class="hero-cipler"><span>🗺️ 3 ünite</span><span>⏱️ ~20 dakika</span></div>
+    <div class="hero-cipler"><span><i data-ikon="harita"></i> 3 ünite</span><span><i data-ikon="saat"></i> ~20 dakika</span></div>
     <div class="hero-sag" aria-hidden="true">
-      <span style="top:8%;left:62%">📜</span><span style="top:16%;left:18%">🏛️</span><span style="top:30%;left:70%">⚱️</span>
-      <span style="top:40%;left:30%">🗺️</span><span style="top:55%;left:72%">⭐</span><span style="top:62%;left:12%">🐫</span>
-      <span style="top:74%;left:46%">🏺</span><span style="top:86%;left:78%">🪶</span><span style="top:22%;left:44%">✦</span>
-      <span style="top:48%;left:52%">✦</span><span style="top:84%;left:18%">✦</span>
+      <span style="top:8%;left:62%" data-ikon="parsomen"></span><span style="top:16%;left:18%" data-ikon="tapinak"></span><span style="top:30%;left:70%" data-ikon="vazo"></span>
+      <span style="top:40%;left:30%" data-ikon="harita"></span><span style="top:55%;left:72%" data-ikon="yildiz"></span><span style="top:62%;left:12%" data-ikon="deve"></span>
+      <span style="top:74%;left:46%" data-ikon="amfora"></span><span style="top:86%;left:78%" data-ikon="tuy"></span><span style="top:22%;left:44%" data-ikon="parilti"></span>
+      <span style="top:48%;left:52%" data-ikon="parilti"></span><span style="top:84%;left:18%" data-ikon="parilti"></span>
     </div>
   </div>
 
   <h2 class="bolum-baslik">Nasıl oynamak istersin?</h2>
   <div class="menu">
     <button class="mod-kart" data-git="kurulum-bot" style="--c:#6c8cff">
-      <span class="mod-ikon">🤖</span><b>Bilgisayara Karşı</b><span class="mod-acik">Tek başına, bilgisayar rakibe karşı</span></button>
+      <span class="mod-ikon" data-ikon="bilgisayar"></span><b>Bilgisayara Karşı</b><span class="mod-acik">Tek başına, bilgisayar rakibe karşı</span></button>
     <button class="mod-kart" data-git="kurulum-yerel" style="--c:#3fbf8f">
-      <span class="mod-ikon">👥</span><b>Aynı Cihazda</b><span class="mod-acik">İki oyuncu veya iki takım tek ekranda</span></button>
+      <span class="mod-ikon" data-ikon="iki-oyuncu"></span><b>Aynı Cihazda</b><span class="mod-acik">İki oyuncu veya iki takım tek ekranda</span></button>
     <button class="mod-kart" data-git="oda-kur" style="--c:#a07cf0">
-      <span class="mod-ikon">🔗</span><b>Özel Linkle</b><span class="mod-acik">Oda kur veya arkadaşının oda koduyla katıl</span></button>
+      <span class="mod-ikon" data-ikon="baglanti"></span><b>Özel Linkle</b><span class="mod-acik">Oda kur veya arkadaşının oda koduyla katıl</span></button>
     <button class="mod-kart" data-git="pratik-kurulum" style="--c:#ff9a5c">
-      <span class="mod-ikon">📚</span><b>Pratik</b><span class="mod-acik">Konu seç, soruları tek başına çöz</span></button>
+      <span class="mod-ikon" data-ikon="kitaplar"></span><b>Pratik</b><span class="mod-acik">Konu seç, soruları tek başına çöz</span></button>
   </div>
 </section>
 
@@ -132,9 +132,9 @@
       <li>Oyun başında iki taraf aynı anda <b>taş-kağıt-makas</b> seçer; kazanan ilk turu oynar. Sonra <b>sırayla</b> oynanır.</li>
       <li>Sırası gelen piyonunu <b>1 kare</b> ileri koyar ve o karenin rengindeki, o bölgenin ünitesine ait kartı cevaplar. Süre <b>30 saniyedir</b>.</li>
       <li><b>Doğru:</b> piyon o karede kalır. <b>Yanlış veya süre biterse:</b> piyon geri alınır, soru rakibe geçer; rakip bilirse kendi piyonunu 1 kare ilerletir. Sonraki tur yine rakibindir.</li>
-      <li><b>Altın kare (★):</b> daha zor bir soru gelir. Doğru cevapta <b>+1 kare daha</b> ilerlenir. Yanlışta soru rakibe geçmez.</li>
+      <li><b>Altın kare (<i data-ikon="yildiz"></i>):</b> daha zor bir soru gelir. Doğru cevapta <b>+1 kare daha</b> ilerlenir. Yanlışta soru rakibe geçmez.</li>
       <li><b>BİTİŞ’e geçmek</b> için 15. karede sıra gelince tüm ünitelerden karışık gelen son soruyu bilmek gerekir.</li>
-      <li><b>Jokerler</b> (her biri 1 kez): 📖 <b>Kitaba Bak</b> kartın konusunu gösterir ve süreye 20 saniye ekler. 🔄 <b>Takas</b> kartı değiştirir.</li>
+      <li><b>Jokerler</b> (her biri 1 kez): <i data-ikon="kitap"></i> <b>Kitaba Bak</b> kartın konusunu gösterir ve süreye 20 saniye ekler. <i data-ikon="takas"></i> <b>Takas</b> kartı değiştirir.</li>
     </ol>
     <p><b>Kart türleri:</b>
       <span class="joker" style="background:var(--bilgi);color:#fff">Bilgi</span>
@@ -146,9 +146,10 @@
   </div>
 </section>
 
-<script src="sorular.js?v=8"></script>
-<script src="oyun-motoru.js?v=8"></script>
-<script src="ag.js?v=8"></script>
-<script src="oyun.js?v=8"></script>
+<script src="sorular.js?v=9"></script>
+<script src="oyun-motoru.js?v=9"></script>
+<script src="ag.js?v=9"></script>
+<script src="ikonlar.js?v=9"></script>
+<script src="oyun.js?v=9"></script>
 </body>
 </html>

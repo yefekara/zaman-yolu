@@ -278,3 +278,9 @@ th { background: var(--ana-acik) }
 @media (hover: none), (pointer: coarse) {
   .mod-kart:active:not(:disabled) { transform: none; box-shadow: var(--golge) }
 }
+
+/* İKONLAR (ikonlar.js): emojinin kapladığı alana yakın boyut; satır yüksekliğini değiştirmez */
+.ikon-svg { width: 1.3em; height: 1.3em; display: inline-block; vertical-align: -.22em; margin: -.2em 0; flex: none }
+[data-ikon] { font-style: normal }
+.perde-ikon .ikon-svg, .mod-ikon .ikon-svg, .logo-ikon .ikon-svg, .tkm-butonlar .ikon-svg, .perde-el .ikon .ikon-svg { display: block; margin: 0 }
+.tkm-butonlar .ikon-svg { margin: -.15em auto }

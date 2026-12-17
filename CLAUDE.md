@@ -16,6 +16,7 @@ Saf HTML/CSS/JS, derleme adımı yok.
 | `sorular.js` | Tek soru bankası (120 soru). Hem oyun hem basılı kartlar buradan beslenir. |
 | `oyun-motoru.js` | Oyun kuralları. Ekrandan bağımsızdır, Node ile test edilebilir. |
 | `oyun.js` | Ekranlar, bilgisayar rakip, pratik modu, çevrim içi oda |
+| `ikonlar.js` | Oyundaki bütün ikonların çizimleri (SVG). Basılı setteki simgelerle aynı nesneler kullanılır. |
 | `ag.js` | "Özel Linkle" modu (PeerJS/WebRTC, kendi sunucumuz yok) |
 | `kartlar.html` | Basılabilir set. `?yeni=1` yalnızca sonradan eklenen 54 kartı gösterir. |
 | `analiz.html` | Cevap kayıtlarının analizi |
@@ -47,7 +48,7 @@ Yeni soru yazarken veya soru değiştirirken:
 
 ## Dikkat
 
-- `.js` veya `.css` değişince `index.html`, `analiz.html`, `kartlar.html` ve `oyun.js` içindeki `?v=` sayısını artır. Artırılmazsa tarayıcılar eski dosyayı gösterir. Şu an `v=8`.
+- `.js` veya `.css` değişince `index.html`, `analiz.html`, `kartlar.html` ve `oyun.js` içindeki `?v=` sayısını artır. Artırılmazsa tarayıcılar eski dosyayı gösterir. Şu an `v=9` (`kartlar.html` `v=8`; kullandığı dosyalar değişmedi).
 - Çevrim içi rakipten gelen veriye güvenme. `oyun.js` içindeki `misafirEylemi`, `durumGecerli` ve `renkGecerli` denetimlerini kaldırma. Oyun durumuna yeni alan eklersen `durumGecerli`yi de güncelle. Ekrana yazılan metinleri `esc()` ile geçir.
 - Depo herkese açık. Kişisel bilgi, şifre veya ders kitabının kendisi eklenmemeli.
 - Kullanıcı istemeden GitHub'a gönderme. Kullanıcı dosyaları genellikle GitHub sayfasından elle yüklüyor, değişen dosyaların listesini ver.

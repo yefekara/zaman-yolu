@@ -15,6 +15,7 @@
 | `sorular.js` | **Tek soru bankası.** Web oyunu da basılı kartlar da buradan beslenir. |
 | `oyun-motoru.js` | Oyun kuralları (başlangıç taş-kağıt-makası, sıra, altın kare, jokerler, süre, kazanma). Ekrandan ve ağdan bağımsızdır. |
 | `oyun.js` | Ekranlar: menü, tahta, kartlar, pratik, kayıtlar, tek kart (`?kart=ID`). |
+| `ikonlar.js` | Oyundaki bütün ikonların çizimleri (SVG). |
 | `ag.js` | Özel link modu (PeerJS / WebRTC). Yalnızca bu mod seçilince yüklenir. |
 | `index.html`, `stil.css` | Oyun sayfası ve görünümü. |
 | `kartlar.html` | Basılabilir set. |

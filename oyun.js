@@ -12,7 +12,7 @@
     kavram: { ad: 'KAVRAM', renk: 'var(--kavram)' },
     altin:  { ad: 'ALTIN SORU', renk: 'var(--altin)' }
   };
-  const TKM = { tas: { ad: 'Taş', ikon: '✊' }, kagit: { ad: 'Kağıt', ikon: '✋' }, makas: { ad: 'Makas', ikon: '✌️' } };
+  const TKM = { tas: { ad: 'Taş', ikon: ikon('tas') }, kagit: { ad: 'Kağıt', ikon: ikon('kagit') }, makas: { ad: 'Makas', ikon: ikon('makas') } };
   const TKM_TUSLARI = { a: [0, 'tas'], s: [0, 'kagit'], d: [0, 'makas'], j: [1, 'tas'], k: [1, 'kagit'], l: [1, 'makas'] };
   // Piyon renkleri (kurulumda seçilir)
   const RENKLER = [
@@ -264,44 +264,44 @@
     const yerel = mod === 'yerel', benim = benimMi(o);
     const sureDoldu = s.secilen === null;
     const hata = sureDoldu ? 'Süre doldu!' : 'Yanlış!';
-    let ikon, yazi, sinif, alt;
+    let simge, yazi, sinif, alt;
 
     if (durum.faz === 'soru' && durum.pas) {                 // soru rakibe geçti
       const alan = durum.aktif;
-      ikon = sureDoldu ? '⏰' : '✘';
+      simge = ikon(sureDoldu ? 'saat' : 'carpi');
       if (!yerel && benimMi(alan)) {
-        ikon = '↪'; yazi = 'Soru sana geçti!'; sinif = 'firsat';
+        simge = ikon('gecis'); yazi = 'Soru sana geçti!'; sinif = 'firsat';
         alt = `${ad(o)} ${sureDoldu ? 'süreyi doldurdu' : 'bilemedi'}. Bilirsen 1 kare ilerlersin!`;
       } else {
         yazi = hata; sinif = 'kaybetti';
         alt = `Soru <b>${ad(alan)}</b> tarafına geçti! Bilirse 1 kare ilerler.`;
       }
-      perdeAc(perdeHTML(ikon, sinif, yazi, alt, o), Math.max(1200, durum.soruBaslangic - simdi()));
+      perdeAc(perdeHTML(simge, sinif, yazi, alt, o), Math.max(1200, durum.soruBaslangic - simdi()));
       return;
     }
 
     if (durum.kazanan !== null) {
-      ikon = '🏁';
+      simge = ikon('bayrak');
       yazi = yerel ? `${ad(o)} kazandı!` : (benim ? 'Oyunu kazandın!' : 'Oyunu kaybettin!');
       sinif = yerel || benim ? 'kazandi' : 'kaybetti';
       alt = `${ad(o)} BİTİŞ’e ulaştı`;
     } else if (s.dogru) {
-      ikon = '✔';
+      simge = ikon('onay');
       yazi = yerel || benim ? 'Doğru!' : `${ad(o)} bildi!`;
       sinif = yerel || benim ? 'kazandi' : 'kaybetti';
       alt = s.oncekiYanlis ? `${ad(o)} soruyu kaptı, 1 kare ilerliyor`
-        : q.tur === 'altin' ? `Altın soru! ${ad(o)} 2 kare ilerliyor ★` : `${ad(o)} 1 kare ilerliyor`;
+        : q.tur === 'altin' ? `Altın soru! ${ad(o)} 2 kare ilerliyor ${ikon('yildiz')}` : `${ad(o)} 1 kare ilerliyor`;
     } else {
-      ikon = sureDoldu ? '⏰' : '✘';
+      simge = ikon(sureDoldu ? 'saat' : 'carpi');
       yazi = yerel || benim ? hata : `${ad(o)} bilemedi`;
       sinif = yerel || benim ? 'kaybetti' : 'berabere';
       alt = q.tur === 'altin' && !s.oncekiYanlis ? 'Altın soru rakibe geçmez. Kimse ilerlemedi.' : 'Kimse ilerlemedi.';
     }
-    perdeAc(perdeHTML(ikon, sinif, yazi, alt, o), 1800);
+    perdeAc(perdeHTML(simge, sinif, yazi, alt, o), 1800);
   }
 
-  function perdeHTML(ikon, sinif, yazi, alt, oyuncu) {
-    return `<div class="perde-ikon ${sinif}">${ikon}</div>
+  function perdeHTML(simge, sinif, yazi, alt, oyuncu) {
+    return `<div class="perde-ikon ${sinif}">${simge}</div>
       <div class="el-ad" style="color:${renk(oyuncu)}">${esc(durum.oyuncular[oyuncu].ad)}</div>
       <div class="perde-yazi ${sinif}">${yazi}</div><div class="perde-alt">${alt}</div>`;
   }
@@ -309,8 +309,8 @@
   function siraGoster() {
     const i = durum.aktif, h = durum.hedef;
     const yazi = mod === 'yerel' ? 'Sıra sizde!' : (benimMi(i) ? 'Sıra sende!' : 'Sıra rakipte');
-    const alt = h >= M.BITIS ? 'BİTİŞ sorusu' : h + '. karenin sorusu' + (M.TAHTA[h].tur === 'altin' ? ' · Altın soru ★' : '');
-    perdeAc(`<div class="perde-ikon sira" style="background:${renk(i)}">➜</div>
+    const alt = h >= M.BITIS ? 'BİTİŞ sorusu' : h + '. karenin sorusu' + (M.TAHTA[h].tur === 'altin' ? ' · Altın soru ' + ikon('yildiz') : '');
+    perdeAc(`<div class="perde-ikon sira" style="background:${renk(i)}">${ikon('sira')}</div>
       <div class="el-ad" style="color:${renk(i)}">${esc(durum.oyuncular[i].ad)}</div>
       <div class="perde-yazi sira" style="background:${renk(i)}">${yazi}</div><div class="perde-alt">${alt}</div>`,
       Math.max(1000, durum.soruBaslangic - simdi()));
@@ -350,7 +350,7 @@
 
   function konumYazisi(k) {
     if (k === 0) return 'BAŞLA';
-    if (k >= M.BITIS) return 'BİTİŞ 🏁';
+    if (k >= M.BITIS) return 'BİTİŞ ' + ikon('bayrak');
     return k + '. kare';
   }
 
@@ -360,11 +360,11 @@
       <div class="oyuncu ${sirada === i ? 'sirada' : ''}" style="color:${renk(i)}">
         <div>
           <div class="ad"><span class="nokta" style="background:${renk(i)}"></span><span style="color:var(--ink)">${esc(o.ad)}${benimMi(i) && (mod === 'ev' || mod === 'misafir') ? ' (sen)' : ''}</span></div>
-          <div class="bilgi">${konumYazisi(o.konum)}${o.seri >= 2 ? ' · 🔥 ' + o.seri + ' doğru üst üste' : ''}</div>
+          <div class="bilgi">${konumYazisi(o.konum)}${o.seri >= 2 ? ' · ' + ikon('alev') + ' ' + o.seri + ' doğru üst üste' : ''}</div>
         </div>
         <div class="jokerler">
-          <span class="joker ${o.jokerler.kitap ? '' : 'kullanildi'}" title="Kitaba Bak">📖</span>
-          <span class="joker ${o.jokerler.takas ? '' : 'kullanildi'}" title="Takas">🔄</span>
+          <span class="joker ${o.jokerler.kitap ? '' : 'kullanildi'}" title="Kitaba Bak">${ikon('kitap')}</span>
+          <span class="joker ${o.jokerler.takas ? '' : 'kullanildi'}" title="Takas">${ikon('takas')}</span>
         </div>
       </div>`).join('');
   }
@@ -502,7 +502,7 @@
   }
 
   function aciklamaHTML(q) {
-    return `<div class="aciklama">${esc(q.aciklama)}<div class="not" style="margin-top:4px">📖 Ders kitabı s. ${esc(q.sayfa)} · ${q.konu} ${esc(KONULAR[q.konu])}</div></div>`;
+    return `<div class="aciklama">${esc(q.aciklama)}<div class="not" style="margin-top:4px">${ikon('kitap')} Ders kitabı s. ${esc(q.sayfa)} · ${q.konu} ${esc(KONULAR[q.konu])}</div></div>`;
   }
 
   function paneliCiz() {
@@ -520,14 +520,14 @@
       h += `<div class="tkm-alan ${taraflar.length === 1 ? 'tek' : ''}">` + taraflar.map(i => {
         const tuslar = i === 0 ? 'A · S · D' : 'J · K · L';
         const ic = d.tkm[i]
-          ? '<div class="secildi">Seçildi ✓<br><span class="not">Rakip bekleniyor…</span></div>'
+          ? `<div class="secildi">Seçildi ${ikon('onay')}<br><span class="not">Rakip bekleniyor…</span></div>`
           : `<div class="tkm-butonlar">${Object.entries(TKM).map(([k, v]) => `<button data-tkm="${k}" data-oyuncu="${i}">${v.ikon}<small>${v.ad}</small></button>`).join('')}</div>` +
             (mod === 'yerel' ? `<div class="tus-ipucu">Klavye: ${tuslar}</div>` : '');
         return `<div class="tkm-taraf" style="border-color:${renk(i)}"><h3 style="color:${renk(i)}">${ad(i)}</h3>${ic}</div>`;
       }).join('') + '</div>';
       if (mod !== 'yerel') {
         const rakip = mod === 'misafir' ? 0 : 1;
-        h += `<p class="not" style="text-align:center">${ad(rakip)}: ${d.tkm[rakip] ? 'seçimini yaptı ✓' : 'seçim yapıyor…'}</p>`;
+        h += `<p class="not" style="text-align:center">${ad(rakip)}: ${d.tkm[rakip] ? 'seçimini yaptı ' + ikon('onay') : 'seçim yapıyor…'}</p>`;
       }
     }
 
@@ -539,13 +539,13 @@
       const hedefYazi = d.hedef === M.BITIS ? 'BİTİŞ sorusu' : `${d.hedef}. kare${q.tur === 'altin' ? ' · Altın soru: doğruysa +1 kare daha' : ''}`;
       ust += `<div class="durum-yazi" style="color:${renk(d.aktif)}">Sıra: ${ad(d.aktif)} ${d.pas ? '' : '· ' + hedefYazi}</div>`;
       ust += '<div style="display:flex;align-items:center;gap:8px"><div class="sure" style="flex:1"><i style="width:100%"></i></div><span class="kalan not">30 sn</span></div>';
-      if (d.kitapAcik) ust += `<div class="kitap-not">📖 Kitaba Bak: <b>${q.konu} ${esc(KONULAR[q.konu])}</b> konusuna bakabilirsin.</div>`;
+      if (d.kitapAcik) ust += `<div class="kitap-not">${ikon('kitap')} Kitaba Bak: <b>${q.konu} ${esc(KONULAR[q.konu])}</b> konusuna bakabilirsin.</div>`;
       let alt = '';
       if (benim) {
         const j = d.oyuncular[d.aktif].jokerler;
         alt = `<div class="kart-alt"><span class="not">Jokerler:</span><span>
-          <button class="ikincil" data-joker="kitap" ${j.kitap ? '' : 'disabled'}>📖 Kitaba Bak (+20 sn)</button>
-          <button class="ikincil" data-joker="takas" ${j.takas && !d.pas ? '' : 'disabled'}>🔄 Takas</button></span></div>`;
+          <button class="ikincil" data-joker="kitap" ${j.kitap ? '' : 'disabled'}>${ikon('kitap')} Kitaba Bak (+20 sn)</button>
+          <button class="ikincil" data-joker="takas" ${j.takas && !d.pas ? '' : 'disabled'}>${ikon('takas')} Takas</button></span></div>`;
       } else {
         alt = `<p class="not" style="margin-top:10px">${ad(d.aktif)} cevaplıyor…</p>`;
       }
@@ -557,11 +557,11 @@
       const s = d.sonuc;
       let baslik;
       if (s.dogru) {
-        baslik = `<div class="sonuc-baslik iyi">✔ ${ad(s.oyuncu)} doğru bildi! ${s.ilerleme ? '+' + s.ilerleme + ' kare' : ''}</div>`;
+        baslik = `<div class="sonuc-baslik iyi">${ikon('onay')} ${ad(s.oyuncu)} doğru bildi! ${s.ilerleme ? '+' + s.ilerleme + ' kare' : ''}</div>`;
       } else {
-        baslik = `<div class="sonuc-baslik kotu">✘ ${ad(s.oyuncu)} ${s.secilen === null ? 'süreyi doldurdu' : 'yanlış cevap verdi'}. Kimse ilerlemedi.</div>`;
+        baslik = `<div class="sonuc-baslik kotu">${ikon('carpi')} ${ad(s.oyuncu)} ${s.secilen === null ? 'süreyi doldurdu' : 'yanlış cevap verdi'}. Kimse ilerlemedi.</div>`;
       }
-      if (d.kazanan !== null) baslik = `<div class="sonuc-baslik iyi" style="font-size:22px">🏁 ${ad(d.kazanan)} BİTİŞ’e ulaştı ve kazandı!</div>` + baslik;
+      if (d.kazanan !== null) baslik = `<div class="sonuc-baslik iyi" style="font-size:22px">${ikon('bayrak')} ${ad(d.kazanan)} BİTİŞ’e ulaştı ve kazandı!</div>` + baslik;
       h += kartHTML(q, { cevapGoster: true, secilen: s.secilen, ust: baslik, alt: aciklamaHTML(q), kavramGoster: true, konuGoster: true });
       if (d.faz === 'sonuc') {
         h += `<div class="buton-satiri"><button data-devam>${d.kazanan !== null ? 'Oyun sonucunu gör' : 'Devam →'}</button></div>`;
@@ -740,7 +740,7 @@
     $('oda-icerik').innerHTML = `<p>Oda kodu</p><div class="oda-kod">${kod}</div>
       <div class="link-kutu"><input id="oda-link" readonly value="${esc(link)}"><button id="link-kopyala">Kopyala</button></div>
       <div id="qr"></div><p class="not">Arkadaşın <b>Özel Linkle Oyna</b> ekranında bu kodu yazınca, linke tıklayınca veya QR kodu okutunca oyun başlar.<br>Bu sayfayı kapatma; oda bu sayfa açık kaldıkça çalışır.</p>`;
-    $('link-kopyala').onclick = () => { $('oda-link').select(); navigator.clipboard && navigator.clipboard.writeText(link); $('link-kopyala').textContent = 'Kopyalandı ✓'; };
+    $('link-kopyala').onclick = () => { $('oda-link').select(); navigator.clipboard && navigator.clipboard.writeText(link); $('link-kopyala').textContent = 'Kopyalandı'; };
     qrCiz($('qr'), link);
   }
 
@@ -835,7 +835,7 @@
     const ust = `<div class="durum-yazi">Soru ${p.i + 1} / ${p.liste.length} · Doğru: ${p.dogru}</div>`;
     let alt = '';
     if (cevaplandi) {
-      alt = `<div class="sonuc-baslik ${p.secilen === q.cevap ? 'iyi' : 'kotu'}" style="margin-top:10px">${p.secilen === q.cevap ? '✔ Doğru!' : '✘ Yanlış'}</div>${aciklamaHTML(q)}
+      alt = `<div class="sonuc-baslik ${p.secilen === q.cevap ? 'iyi' : 'kotu'}" style="margin-top:10px">${p.secilen === q.cevap ? ikon('onay') + ' Doğru!' : ikon('carpi') + ' Yanlış'}</div>${aciklamaHTML(q)}
         <div class="buton-satiri"><button id="p-sonraki">Sonraki →</button></div>`;
     }
     $('pratik-icerik').innerHTML = kartHTML(q, { secilebilir: true, cevapGoster: cevaplandi, secilen: p.secilen, ust, alt, konuGoster: true, kavramGoster: cevaplandi });
@@ -872,7 +872,7 @@
     if (!kayit.length) {
       $('kayit-icerik').innerHTML = '<div class="panel"><p>Henüz kayıt yok. Oyun veya pratik oynadıkça cevaplar bu cihazda kaydedilir.</p>' +
         '<p class="not">Başka cihazlardan indirilen CSV dosyaları Kart analizi sayfasında incelenebilir.</p>' +
-        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=8\'">Kart analizi</button></div></div>';
+        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=9\'">Kart analizi</button></div></div>';
       return;
     }
     const konular = {};
@@ -886,7 +886,7 @@
         return `<tr><td>${k} ${esc(KONULAR[k])}</td><td>${d} / ${t}</td><td><div class="cubuk"><i style="width:${yuzde}%"></i></div> %${yuzde}</td></tr>`;
       }).join('')}</table>
       <p class="not">Kayıtlar yalnızca bu cihazdaki tarayıcıda tutulur; isim kaydedilmez. Araştırma verisi için CSV dosyasını indirin.</p>
-      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=8&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=8'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
+      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=9&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=9'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
     $('csv-indir').onclick = csvIndir;
     $('kayit-sil').onclick = () => {
       if (!confirm('Bu cihazdaki tüm cevap kayıtları silinsin mi?')) return;
