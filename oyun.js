@@ -70,7 +70,40 @@
     return oyuncu === 0;  // bot ve ev
   }
 
-  function renk(i) { return (durum && durum.oyuncular[i].renk) || RENKLER[i].kod; }
+  // Renk çevrim içi rakipten de gelebilir; yalnızca listedeki renkler sayfaya yazılır
+  const renkGecerli = kod => RENKLER.some(r => r.kod === kod);
+  function renk(i) { const kod = durum && durum.oyuncular[i].renk; return renkGecerli(kod) ? kod : RENKLER[i].kod; }
+
+  // ─── çevrim içi güvenlik: karşı taraftan gelen veri denetlenmeden kullanılmaz ───
+  const tam = (x, enAz, enCok) => Number.isInteger(x) && x >= enAz && x <= enCok;
+  const oyuncuNo = x => x === 0 || x === 1;
+  const bosVeya = (x, kosul) => x === null || x === undefined || kosul(x);
+
+  // Ev sahibi: misafir yalnızca kendi adına (oyuncu 1) ve bilinen eylemleri yapabilir
+  function misafirEylemi(e) {
+    if (!e || typeof e !== 'object') return null;
+    if (e.tip === 'tkm' && Object.keys(TKM).includes(e.secim)) return { tip: 'tkm', oyuncu: 1, secim: e.secim };
+    if (e.tip === 'cevap' && tam(e.secilen, 0, 3)) return { tip: 'cevap', oyuncu: 1, secilen: e.secilen };
+    if (e.tip === 'joker' && (e.ad === 'kitap' || e.ad === 'takas')) return { tip: 'joker', oyuncu: 1, ad: e.ad };
+    if (e.tip === 'devam') return { tip: 'devam' };
+    return null;
+  }
+
+  // Misafir: ev sahibinden gelen oyun durumu beklenen biçimde değilse yok sayılır
+  function durumGecerli(d) {
+    try {
+      return ['tkm', 'soru', 'sonuc', 'bitti'].includes(d.faz) &&
+        d.oyuncular.length === 2 && d.oyuncular.every(o => typeof o.ad === 'string' && o.ad.length <= 40 &&
+          tam(o.konum, 0, M.BITIS) && tam(o.seri, 0, 9999) && typeof o.jokerler === 'object' && o.jokerler !== null) &&
+        Array.isArray(d.tkm) && tam(d.tur, 0, 9999) && tam(d.tkmSayac, 0, 9999) &&
+        bosVeya(d.sonTkm, s => s.secimler.length === 2 && s.secimler.every(x => Object.keys(TKM).includes(x)) && bosVeya(s.kazanan, oyuncuNo)) &&
+        bosVeya(d.aktif, oyuncuNo) && bosVeya(d.kazanan, oyuncuNo) && bosVeya(d.hedef, x => tam(x, 1, M.BITIS)) &&
+        (d.faz === 'tkm' ? bosVeya(d.kart, x => !!soruBul(x)) : !!soruBul(d.kart) && oyuncuNo(d.aktif)) &&
+        bosVeya(d.sonuc, s => oyuncuNo(s.oyuncu) && tam(s.ilerleme, 0, 2) && bosVeya(s.secilen, x => tam(x, 0, 3))) &&
+        ((d.faz !== 'sonuc' && d.faz !== 'bitti') || !!d.sonuc) &&
+        Array.isArray(d.kayit) && d.kayit.every(k => !!soruBul(k.kart) && oyuncuNo(k.oyuncu) && typeof k.dogru === 'boolean' && Number.isFinite(k.sureMs));
+    } catch (e) { return false; }
+  }
 
   // Rakip aynı rengi seçtiyse listedeki ilk farklı renk verilir
   function farkliRenk(istenen, dolu) {
@@ -684,11 +717,13 @@
         misafir: (ad, misafirRengi) => {
           kopukMesaj = null;
           if (durum && mod === 'ev') { durumDegisti(); return; }   // aynı misafir geri döndü
+          ad = String(ad || 'Mavi Takım').slice(0, 20);
+          if (!renkGecerli(misafirRengi)) misafirRengi = RENKLER[1].kod;
           const r = farkliRenk(misafirRengi, benimRengim);
           if (r !== misafirRengi && VARSAYILAN_AD.test(ad)) ad = RENKLER.find(x => x.kod === r).ad + ' Takım';
           oyunuBaslat([benimAdim, ad], 'ev', [benimRengim, r]);
         },
-        eylem: e => { if (mod === 'ev') eylem(e); },
+        eylem: e => { const g = misafirEylemi(e); if (mod === 'ev' && g) eylem(g); },
         kopma: () => { kopukMesaj = 'Rakibin bağlantısı koptu. Aynı linkle ve aynı adla yeniden katılabilir; oyun kaldığı yerden devam eder.'; if (durum) ciz(); },
         hata: (mesaj, tur) => {
           if (tur === 'unavailable-id' && tekrarDenemesi !== true) { baglanti && baglanti.kapat(); return odaOlustur(true); }
@@ -734,6 +769,7 @@
     try {
       baglanti = await Ag.misafir(kod, ad, {
         durum: (d, zaman) => {
+          if (!durumGecerli(d) || !Number.isFinite(zaman)) return;
           saatFarki = Date.now() - zaman;
           kopukMesaj = null;
           if (mod !== 'misafir') { mod = 'misafir'; kaydedilen = 0; gosterilenTkm = null; ekranGoster('oyun'); }
@@ -836,7 +872,7 @@
     if (!kayit.length) {
       $('kayit-icerik').innerHTML = '<div class="panel"><p>Henüz kayıt yok. Oyun veya pratik oynadıkça cevaplar bu cihazda kaydedilir.</p>' +
         '<p class="not">Başka cihazlardan indirilen CSV dosyaları Kart analizi sayfasında incelenebilir.</p>' +
-        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=7\'">Kart analizi</button></div></div>';
+        '<div class="buton-satiri"><button class="ikincil" onclick="location.href=\'analiz.html?v=8\'">Kart analizi</button></div></div>';
       return;
     }
     const konular = {};
@@ -850,7 +886,7 @@
         return `<tr><td>${k} ${esc(KONULAR[k])}</td><td>${d} / ${t}</td><td><div class="cubuk"><i style="width:${yuzde}%"></i></div> %${yuzde}</td></tr>`;
       }).join('')}</table>
       <p class="not">Kayıtlar yalnızca bu cihazdaki tarayıcıda tutulur; isim kaydedilmez. Araştırma verisi için CSV dosyasını indirin.</p>
-      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=7&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=7'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
+      <div class="buton-satiri"><button id="csv-indir">Excel için indir (CSV)</button><button onclick="location.href='analiz.html?v=8&cihaz=1&yazdir=1'">PDF olarak kaydet</button><button class="ikincil" onclick="location.href='analiz.html?v=8'">Kart analizi</button><button class="ikincil" id="kayit-sil">Kayıtları sil</button></div></div>`;
     $('csv-indir').onclick = csvIndir;
     $('kayit-sil').onclick = () => {
       if (!confirm('Bu cihazdaki tüm cevap kayıtları silinsin mi?')) return;

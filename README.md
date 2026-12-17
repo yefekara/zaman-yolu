@@ -5,7 +5,7 @@
 ## Nasıl açılır?
 
 - **Oyun:** `index.html` dosyasına çift tıklayın. Tarayıcıda açılır, kurulum gerekmez. Aynı cihaz, bilgisayara karşı ve pratik modları internetsiz çalışır.
-- **Basılabilir set:** `kartlar.html` dosyasını açıp tarayıcıdan yazdırın (A4, ölçek %100, kenar boşluğu yok, arka plan grafikleri açık). Kural sayfası, tahta, 66 soru kartı ve joker kartları çıkar.
+- **Basılabilir set:** `kartlar.html` dosyasını açıp tarayıcıdan yazdırın (A4, ölçek %100, kenar boşluğu yok, arka plan grafikleri açık). Kural sayfası, tahta, 120 soru kartı ve joker kartları çıkar. Yalnızca sonradan eklenen 54 kart için `kartlar.html?yeni=1` açılır.
 - **Özel linkle oynama** için oyunun internette yayınlanması gerekir: bkz. [YAYINLAMA.md](YAYINLAMA.md).
 
 ## Dosyalar

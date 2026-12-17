@@ -84,13 +84,14 @@
     <li>Yazdırırken <b>kağıt boyutu A4</b>, <b>ölçek %100</b> (sayfaya sığdır kapalı), <b>kenar boşluğu yok</b> ve <b>arka plan grafikleri açık</b> olmalı.</li>
     <li>Çift taraflı yazıcıda <b>“uzun kenardan çevir”</b> seçin. Arka yüzler ön yüzlerle hizalanacak şekilde aynalanmıştır.</li>
     <li>Tek taraflı yazıcıda ön ve arka sayfaları ayrı basıp sırt sırta yapıştırabilirsiniz.</li>
+    <li>Elinizde eski 66 kart zaten basılıysa yalnızca sonradan eklenen 54 kartı basın: <a href="kartlar.html?yeni=1">sadece yeni kartlar</a> · <a href="kartlar.html">tüm set</a></li>
     <li>Kesik çizgilerden kesin. Kart boyutu 63 × 88 mm’dir (standart oyun kartı).</li>
   </ul>
 </div>
 
 <div id="sayfalar"></div>
 
-<script src="sorular.js"></script>
+<script src="sorular.js?v=8"></script>
 <script src="oyun-motoru.js"></script>
 <script>
   const M = ZamanYoluMotor;
@@ -270,8 +271,17 @@
     </div><div class="sayfa-etiket">Kural sayfası</div></div>`;
   }
 
+  // kartlar.html?yeni=1 → yalnızca sonradan eklenen kartlar (sorular.js'te set: 2)
+  const yalnizYeni = new URLSearchParams(location.search).get('yeni') === '1';
+  const kaynak = yalnizYeni ? SORULAR.filter(q => q.set === 2) : SORULAR;
+
   function ciz() {
-    const sirali = [1, 2, 3].flatMap(u => ['bilgi', 'kanit', 'krono', 'kavram', 'altin'].flatMap(t => SORULAR.filter(q => q.unite === u && q.tur === t)));
+    const sirali = [1, 2, 3].flatMap(u => ['bilgi', 'kanit', 'krono', 'kavram', 'altin'].flatMap(t => kaynak.filter(q => q.unite === u && q.tur === t)));
+    if (yalnizYeni) {
+      document.getElementById('sayfalar').innerHTML = kartSayfalari(sirali.map(on), sirali.map(arka), 'Yeni soru kartları');
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(sigdir);
+      return;
+    }
     let h = kuralSayfasi() + tahtaSayfasi();
     h += kartSayfalari(sirali.map(on), sirali.map(arka), 'Soru kartları');
     const jokerler = [];
