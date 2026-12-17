@@ -220,6 +220,25 @@ th { background: var(--ana-acik) }
   .perde-el .ikon { font-size: 48px }
   .perde-el { min-width: 80px }
   .perde-yazi { font-size: 30px }
+  .oyun-govde .panel { padding: 12px }
+  .kart-govde { padding: 12px 14px }
+  .kart .durum-yazi { margin-bottom: 6px }
+  .kart .sure { margin-bottom: 8px }
+  .kart .soru, .kart .kanit-metni, .kart .olaylar { margin-bottom: 10px }
+  .secenekler { gap: 9px }
+  .secenekler button { padding: 10px 13px }
+  .kart-alt button { padding: 8px 12px; font-size: 15px }
+}
+/* Alçak ekran (küçük dizüstü): boşluklar biraz azalır, yazı boyutları aynı kalır */
+@media (min-width: 900px) and (max-height: 820px) {
+  #oyun { padding-top: 14px }
+  #oyun .ust-bar { margin-bottom: 8px }
+  #oyun .oyuncular { margin-bottom: 12px }
+  .oyun-govde { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) }
+  .oyun-govde .panel { padding: 14px }
+  .kart-govde { padding: 12px 16px }
+  .secenekler { gap: 8px }
+  .secenekler button { padding: 9px 14px }
 }
 
 /* PİYON RENGİ SEÇİMİ */

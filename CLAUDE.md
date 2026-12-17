@@ -43,12 +43,13 @@ Yeni soru yazarken veya soru değiştirirken:
 
 ## Verilmiş kararlar
 
+- Kartlar basıldı (17 Aralık 2026). Soru metinleri, şıklar, cevaplar ve kart tasarımı artık değiştirilmez.
 - Kavram kartları basılı oyunda Tabu gibi oynanır (yasaklı kelimeleri söylemeden anlatma). Sanalda normal 4 şıklı soru olarak gelir. Böyle kalacak.
 - Kartlardaki "Yanlışsa rakibe geçer" yazısı ilk sürümden beri var, kalacak. Altın kartlarda "Doğruysa +1 kare daha" yazar.
 
 ## Dikkat
 
-- `.js` veya `.css` değişince `index.html`, `analiz.html`, `kartlar.html` ve `oyun.js` içindeki `?v=` sayısını artır. Artırılmazsa tarayıcılar eski dosyayı gösterir. Şu an `v=9` (`kartlar.html` `v=8`; kullandığı dosyalar değişmedi).
+- `.js` veya `.css` değişince `index.html`, `analiz.html`, `kartlar.html` ve `oyun.js` içindeki `?v=` sayısını artır. Artırılmazsa tarayıcılar eski dosyayı gösterir. Şu an `v=10` (`kartlar.html` `v=8`; kullandığı dosyalar değişmedi).
 - Çevrim içi rakipten gelen veriye güvenme. `oyun.js` içindeki `misafirEylemi`, `durumGecerli` ve `renkGecerli` denetimlerini kaldırma. Oyun durumuna yeni alan eklersen `durumGecerli`yi de güncelle. Ekrana yazılan metinleri `esc()` ile geçir.
 - Depo herkese açık. Kişisel bilgi, şifre veya ders kitabının kendisi eklenmemeli.
 - Kullanıcı istemeden GitHub'a gönderme. Kullanıcı dosyaları genellikle GitHub sayfasından elle yüklüyor, değişen dosyaların listesini ver.
