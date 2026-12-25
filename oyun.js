@@ -180,13 +180,26 @@
     kayitEkle(yeni);
   }
 
+  function rastgeleTamsayi(ust) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const dizi = new Uint32Array(1);
+      window.crypto.getRandomValues(dizi);
+      return dizi[0] % ust;
+    }
+    return Math.floor(Math.random() * ust);
+  }
+
   function botPlanla() {
     clearTimeout(botZamanlayici);
     if (mod !== 'bot' || !durum) return;
     if (durum.faz === 'tkm' && durum.tkm[0] && !durum.tkm[1]) {
-      // Başlangıçtaki taş-kağıt-makasta bilgisayar rastgele seçer. Seçim hemen yapılır,
-      // böylece oyuncu "rakip bekleniyor" ekranında beklemez.
-      eylem({ tip: 'tkm', oyuncu: 1, secim: Object.keys(TKM)[Math.floor(Math.random() * 3)] });
+      // İlk elde tamamen rastgele (1/3); beraberlikten sonraki elde ise tekrar eden
+      // beraberliği önlemek için oyuncunun seçimi dışındaki iki seçenekten biri (%50-%50) seçilir.
+      const secenekler = Object.keys(TKM);
+      const adaylar = (durum.tkmSayac || 0) > 0
+        ? secenekler.filter(s => s !== durum.tkm[0])
+        : secenekler;
+      eylem({ tip: 'tkm', oyuncu: 1, secim: adaylar[rastgeleTamsayi(adaylar.length)] });
     } else if (durum.faz === 'soru' && durum.aktif === 1) {
       const gosterim = Math.max(0, durum.soruBaslangic - Date.now());
       botZamanlayici = setTimeout(() => {
